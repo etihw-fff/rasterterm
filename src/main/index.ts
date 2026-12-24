@@ -20,6 +20,7 @@ const getErrorMessage = (error: unknown): string => {
 };
 
 const getActiveWindow = (): BrowserWindow | undefined => {
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment -- Electron returns existing BrowserWindow instances.
   return BrowserWindow.getFocusedWindow() ?? BrowserWindow.getAllWindows()[0];
 };
 
