@@ -39,7 +39,10 @@ jobs:
           cache: npm
           architecture: ${{ matrix.arch }}
       - run: npm ci
-      - run: npm audit --omit=dev --audit-level=high
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+      - name: Audit all dependencies
+        run: npm audit --include=dev --audit-level=critical
       - run: npm run check:all
       # test:e2e includes the production build; do not build twice.
       - name: Electron build and E2E
