@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = fileURLToPath(new URL(".", import.meta.url));
-const outputDir = resolve(projectRoot, "test-results/wdio");
+const diagnosticsDir = resolve(projectRoot, "test-results");
 
 // Electronパッケージが指定するネイティブ実行ファイルを取得する。
 const electronPackageDir = resolve(projectRoot, "node_modules/electron");
@@ -14,7 +14,7 @@ const electronBinaryPath = resolve(electronPackageDir, "dist", electronRelativeB
 
 // WDIO forwards Chromedriver CLI options, but its types list only generic driver fields.
 const driverOptions = {
-  logPath: resolve(projectRoot, "test-results/chromedriver.log"),
+  logPath: resolve(diagnosticsDir, "chromedriver.log"),
   verbose: true,
   allowedIps: ["127.0.0.1"],
   allowedOrigins: ["http://localhost"],
@@ -54,10 +54,9 @@ export const config: WebdriverIO.Config = {
   framework: "mocha",
   reporters: ["spec"],
   logLevel: "warn",
-  outputDir,
 
   onPrepare: async () => {
-    await mkdir(outputDir, { recursive: true });
+    await mkdir(diagnosticsDir, { recursive: true });
   },
 
   mochaOpts: { timeout: 30000 },
