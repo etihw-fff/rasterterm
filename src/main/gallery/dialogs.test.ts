@@ -47,6 +47,7 @@ vi.mock("./operations", () => ({
 }));
 
 const mediaDirectory = "/temporary/RasterTerm/Library/media";
+// eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment -- The mocked dialog only uses the window reference.
 const window = {} as BrowserWindow;
 
 const firstItem: LibraryItem = {
